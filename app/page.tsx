@@ -78,11 +78,11 @@ const Navbar = () => {
             <div className="bg-gradient-to-br from-[#FF9933] to-[#138808] p-2 rounded-xl text-white shadow-lg group-hover:rotate-12 transition-transform">
               <Sprout className="w-6 h-6" />
             </div>
-            <span className="tracking-tighter dark:text-white">IND<span className="text-[#FF9933]">Agri.</span></span>
+            <span className="tracking-tighter dark:text-white">ECO<span className="text-[#FF9933]">Cart.</span></span>
           </div>
 
           <div className="hidden md:flex space-x-10 font-medium text-gray-700 dark:text-gray-300">
-            {['Home', 'Shop', 'Farmers', 'Admin'].map((item) => (
+            {['Home', 'Shop', 'Consumers', 'Admin'].map((item) => (
               <button key={item} onClick={() => navigateTo(item.toLowerCase())} className={`relative hover:text-[#138808] dark:hover:text-[#FF9933] transition-colors ${currentPage === item.toLowerCase() ? 'text-[#138808] dark:text-[#FF9933]' : ''}`}>
                 {item}
               </button>
@@ -92,6 +92,10 @@ const Navbar = () => {
           <div className="flex items-center space-x-6">
             <button onClick={toggleTheme} className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition transform hover:rotate-12">
               {isDark ? <Sun className="w-5 h-5 text-yellow-400" /> : <Moon className="w-5 h-5 text-gray-600" />}
+            </button>
+            <button onClick={() => navigateTo('login')} className="hidden md:inline-flex items-center gap-2 px-4 py-2 bg-white/10 dark:bg-gray-800 border border-white/10 rounded-full text-sm font-medium hover:bg-white/20 transition">
+              <User className="w-4 h-4 text-[#138808] dark:text-[#FF9933]" />
+              <span className="dark:text-white">Sign In</span>
             </button>
             <button onClick={() => navigateTo('shop')} className="relative group">
               <div className="p-2 bg-white dark:bg-gray-800 rounded-full shadow-md border border-gray-100 dark:border-gray-700">
@@ -183,7 +187,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* FOUNDERS SECTION */}
+      {/* FOUNDERS SECTION
       <section className="py-20 bg-white dark:bg-[#0a0f18] relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#FF9933] via-white to-[#138808] opacity-30"></div>
         <div className="container mx-auto px-6 text-center">
@@ -212,7 +216,7 @@ const HomePage = () => {
 
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Stories Section */}
       <section className="py-16 container mx-auto px-6">
@@ -237,7 +241,7 @@ const HomePage = () => {
 
       <footer className="bg-[#050b14] text-white py-12 border-t-4 border-[#FF9933]">
          <div className="container mx-auto px-6 text-center">
-            <div className="mb-6 flex justify-center items-center gap-2"><Sprout className="text-[#138808]" /> <span className="text-2xl font-bold">IND<span className="text-[#FF9933]">Agri.</span></span></div>
+            <div className="mb-6 flex justify-center items-center gap-2"><Sprout className="text-[#138808]" /> <span className="text-2xl font-bold">ECO<span className="text-[#FF9933]">CART.</span></span></div>
             <p className="text-gray-400 mb-8 max-w-md mx-auto">"Jai Jawan, Jai Kisan, Jai Vigyan". <br/> Empowering Indian Agriculture through Innovation.</p>
             <div className="flex justify-center gap-8 text-sm text-gray-500 mb-8"><span>Founder: Indresh Dangi</span><span>•</span><span>Expertise: Kavita Dangi</span></div>
             <p className="text-xs text-gray-600">© 2026 IND Agritech Pvt Ltd. Made with ❤️ in India.</p>
@@ -359,6 +363,46 @@ const AdminPage = () => {
   );
 };
 
+// Login Page (static prototype)
+const LoginPage = () => {
+  const { navigateTo } = useGlobal();
+  const [mode, setMode] = useState<'login' | 'signup'>('login');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+
+  return (
+    <div className="min-h-screen bg-gray-50 dark:bg-[#051217] pt-24 pb-12">
+      <div className="container mx-auto px-6 max-w-md">
+        <div className="bg-white dark:bg-gray-900 rounded-3xl p-8 shadow-xl border dark:border-gray-800">
+          <div className="flex justify-between items-center mb-6">
+            <div>
+              <h2 className="text-2xl font-bold text-gray-800 dark:text-white">{mode === 'login' ? 'Sign In' : 'Create Account'}</h2>
+              <p className="text-sm text-gray-500 dark:text-gray-400">{mode === 'login' ? 'Welcome back — sign in to continue.' : 'Join us — create a farmer/customer account.'}</p>
+            </div>
+            <button onClick={() => navigateTo('home')} className="text-xs text-gray-500 hover:text-gray-700 dark:text-gray-400">Back</button>
+          </div>
+
+          <div className="mb-4 bg-gray-100 dark:bg-gray-800 p-1 rounded-full flex items-center gap-1">
+            <button onClick={() => setMode('login')} className={`flex-1 py-2 rounded-full font-semibold ${mode === 'login' ? 'bg-white dark:bg-gray-900 shadow' : 'text-gray-500 dark:text-gray-400'}`}>Login</button>
+            <button onClick={() => setMode('signup')} className={`flex-1 py-2 rounded-full font-semibold ${mode === 'signup' ? 'bg-white dark:bg-gray-900 shadow' : 'text-gray-500 dark:text-gray-400'}`}>Sign Up</button>
+          </div>
+
+          <form className="space-y-4">
+            <input value={email} onChange={e => setEmail(e.target.value)} placeholder="Email address" className="w-full p-3 rounded-xl border dark:bg-gray-800 dark:text-white" />
+            <input value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" type="password" className="w-full p-3 rounded-xl border dark:bg-gray-800 dark:text-white" />
+            {mode === 'signup' && <input value={confirm} onChange={e => setConfirm(e.target.value)} placeholder="Confirm password" type="password" className="w-full p-3 rounded-xl border dark:bg-gray-800 dark:text-white" />}
+
+            <button type="button" onClick={() => alert('Prototype: UI only — no auth implemented.') } className="w-full bg-[#138808] text-white py-3 rounded-xl font-bold hover:bg-green-700">{mode === 'login' ? 'Sign In' : 'Create Account'}</button>
+          </form>
+
+          <p className="text-xs text-center text-gray-500 mt-4">By continuing you agree to our <span className="text-[#FF9933]">Terms</span> & <span className="text-[#138808]">Privacy</span>.</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 // --- 4. MAIN LAYOUT ---
 export default function App() {
   return (
@@ -376,6 +420,7 @@ function MainContent() {
       {currentPage === 'home' && <HomePage />}
       {currentPage === 'shop' && <ShopPage />}
       {currentPage === 'farmers' && <FarmersPage />}
+      {currentPage === 'login' && <LoginPage />}
       {currentPage === 'admin' && <AdminPage />}
     </>
   );
